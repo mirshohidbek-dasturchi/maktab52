@@ -1,0 +1,3025 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="5-Maktab — Bilim, tarbiya va imkoniyatlar maskani. Maktabimiz binosi, sinfxonalari, sport zali va obodonlashtirilgan hovlisi bilan tanishing.">
+    <title>5-Maktab — Rasmiy Interaktiv Veb-Sayti</title>
+    <style>
+/* =========================================================
+   5-MAKTAB — ZAMONAVIY INTERAKTIV VEB-SAYT STILLARI
+   Ranglar: Oq (#FFFFFF), Moviy (#0EA5E9), To'q ko'k (#0F294A), Yashil (#10B981)
+   ========================================================= */
+
+:root {
+    --navy: #0f294a;
+    --navy-dark: #091a32;
+    --blue: #0284c7;
+    --sky: #0ea5e9;
+    --sky-light: #e0f2fe;
+    --green: #10b981;
+    --green-dark: #059669;
+    --green-light: #d1fae5;
+    --white: #ffffff;
+    --bg-soft: #f4f8fc;
+    --text-main: #1e293b;
+    --text-muted: #52637a;
+    --border-light: #e2e8f0;
+    --shadow-sm: 0 4px 12px rgba(15, 41, 74, 0.06);
+    --shadow-md: 0 12px 30px rgba(15, 41, 74, 0.10);
+    --shadow-lg: 0 20px 45px rgba(15, 41, 74, 0.16);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --transition: all 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text-main);
+    background-color: var(--white);
+    line-height: 1.65;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ========================
+   SECTION HEADERS
+   ======================== */
+.section-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 52px;
+}
+
+.section-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--sky-light), var(--green-light));
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+}
+
+.section-tag.tag-light {
+    background: rgba(255, 255, 255, 0.15);
+    color: #7dd3fc;
+}
+
+.section-title {
+    font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+    color: var(--navy);
+    font-weight: 800;
+    line-height: 1.22;
+    margin-bottom: 14px;
+}
+
+.section-header.light .section-title {
+    color: var(--white);
+}
+
+.section-desc {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+.section-header.light .section-desc {
+    color: #cbd5e1;
+}
+
+/* ========================
+   BUTTONS
+   ======================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--blue), var(--green));
+    color: var(--white);
+    box-shadow: 0 8px 22px rgba(2, 132, 199, 0.32);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(16, 185, 129, 0.38);
+}
+
+.btn-outline {
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+.btn-outline:hover {
+    background: var(--white);
+    color: var(--navy);
+    transform: translateY(-2px);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* ========================
+   NAVBAR
+   ======================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 16px 0;
+    transition: var(--transition);
+    background: rgba(15, 41, 74, 0.72);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.97);
+    padding: 11px 0;
+    box-shadow: 0 6px 24px rgba(15, 41, 74, 0.1);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--sky), var(--green));
+    color: var(--white);
+    font-weight: 800;
+    font-size: 1.45rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-title {
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    line-height: 1.1;
+    transition: var(--transition);
+}
+
+.logo-sub {
+    font-size: 0.74rem;
+    color: #bae6fd;
+    transition: var(--transition);
+}
+
+.navbar.scrolled .logo-title {
+    color: var(--navy);
+}
+
+.navbar.scrolled .logo-sub {
+    color: var(--text-muted);
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-link {
+    padding: 8px 14px;
+    border-radius: 50px;
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(14, 165, 233, 0.25);
+    color: var(--white);
+}
+
+.navbar.scrolled .nav-link {
+    color: var(--navy);
+}
+
+.navbar.scrolled .nav-link:hover,
+.navbar.scrolled .nav-link.active {
+    background: var(--sky-light);
+    color: var(--blue);
+}
+
+/* Hamburger */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    z-index: 1002;
+}
+
+.hamburger .bar {
+    width: 26px;
+    height: 3px;
+    background-color: var(--white);
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+.navbar.scrolled .hamburger .bar {
+    background-color: var(--navy);
+}
+
+.hamburger.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ========================
+   HERO SECTION
+   ======================== */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 0 80px;
+    overflow: hidden;
+    color: var(--white);
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.04);
+    animation: heroZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+    from { transform: scale(1.02); }
+    to { transform: scale(1.1); }
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, rgba(9, 26, 50, 0.88) 0%, rgba(15, 41, 74, 0.72) 55%, rgba(5, 150, 105, 0.48) 100%);
+}
+
+.hero-decor-circles .circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-decor-circles .c1 {
+    width: 420px;
+    height: 420px;
+    right: -100px;
+    top: 12%;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.22), transparent 70%);
+}
+
+.hero-decor-circles .c2 {
+    width: 340px;
+    height: 340px;
+    left: -80px;
+    bottom: 8%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.2), transparent 70%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 820px;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #a7f3d0;
+    margin-bottom: 22px;
+}
+
+.hero-title {
+    font-size: clamp(2.2rem, 5vw, 3.7rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+}
+
+.hero-subtitle {
+    font-size: clamp(1.08rem, 2vw, 1.3rem);
+    color: #e2e8f0;
+    max-width: 650px;
+    margin-bottom: 34px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 48px;
+}
+
+.hero-highlights {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    background: rgba(15, 41, 74, 0.65);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 18px 28px;
+    border-radius: var(--radius-md);
+}
+
+.highlight-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.highlight-item strong {
+    font-size: 1.15rem;
+    color: #38bdf8;
+    font-weight: 800;
+}
+
+.highlight-item span {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+}
+
+.highlight-divider {
+    width: 1px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.mouse {
+    display: block;
+    width: 26px;
+    height: 42px;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    position: relative;
+}
+
+.mouse::after {
+    content: "";
+    width: 4px;
+    height: 8px;
+    background: var(--white);
+    border-radius: 2px;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scrollWheel 1.6s infinite;
+}
+
+@keyframes scrollWheel {
+    0% { opacity: 1; top: 8px; }
+    100% { opacity: 0; top: 22px; }
+}
+
+/* ========================
+   CAROUSEL SECTION
+   ======================== */
+.carousel-section {
+    padding: 90px 0;
+    background: linear-gradient(180deg, var(--bg-soft) 0%, var(--white) 100%);
+}
+
+.carousel-wrapper {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    background: var(--navy-dark);
+    aspect-ratio: 16 / 9;
+    max-height: 620px;
+}
+
+.carousel-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.65s ease, transform 0.65s ease;
+    transform: scale(1.03);
+    cursor: zoom-in;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    z-index: 1;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slide-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 60px 44px 48px;
+    background: linear-gradient(to top, rgba(9, 26, 50, 0.94) 0%, rgba(9, 26, 50, 0.55) 60%, transparent 100%);
+    color: var(--white);
+}
+
+.slide-badge {
+    display: inline-block;
+    background: var(--green);
+    color: var(--white);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.slide-caption h3 {
+    font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+    margin-bottom: 6px;
+}
+
+.slide-caption p {
+    font-size: 0.98rem;
+    color: #e2e8f0;
+    max-width: 720px;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    transition: var(--transition);
+}
+
+.carousel-btn:hover {
+    background: var(--sky);
+    color: var(--white);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.prev-btn { left: 20px; }
+.next-btn { right: 20px; }
+
+.carousel-dots {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    gap: 10px;
+}
+
+.carousel-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.carousel-dot.active {
+    width: 30px;
+    border-radius: 10px;
+    background: var(--green);
+}
+
+.carousel-hint {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    z-index: 5;
+    background: rgba(9, 26, 50, 0.65);
+    backdrop-filter: blur(6px);
+    color: var(--white);
+    font-size: 0.8rem;
+    padding: 6px 14px;
+    border-radius: 50px;
+    pointer-events: none;
+}
+
+/* ========================
+   MAKTAB HAQIDA
+   ======================== */
+.about-section {
+    padding: 90px 0;
+    background-color: var(--white);
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+.about-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.about-card {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-light);
+    transition: var(--transition);
+}
+
+.about-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.about-card.reverse {
+    grid-template-columns: 1fr 1.15fr;
+}
+
+.about-card.reverse .about-img-wrap {
+    order: 2;
+}
+
+.about-img-wrap {
+    position: relative;
+    min-height: 330px;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.about-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.about-card:hover .about-img-wrap img {
+    transform: scale(1.05);
+}
+
+.zoom-icon {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(15, 41, 74, 0.82);
+    color: var(--white);
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.about-img-wrap:hover .zoom-icon {
+    background: var(--green);
+}
+
+.about-body {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about-label {
+    display: inline-block;
+    width: fit-content;
+    background: var(--sky-light);
+    color: var(--blue);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+}
+
+.about-body h3 {
+    font-size: 1.55rem;
+    color: var(--navy);
+    margin-bottom: 14px;
+    line-height: 1.3;
+}
+
+.about-body p {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+}
+
+/* ========================
+   SINFXONALAR
+   ======================== */
+.classrooms-section {
+    padding: 95px 0;
+    background: var(--bg-soft);
+}
+
+.featured-room {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 32px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-light);
+    margin-bottom: 44px;
+}
+
+.featured-room-gallery {
+    display: grid;
+    grid-template-rows: 2fr 1fr;
+    gap: 14px;
+}
+
+.main-room-photo,
+.sub-room-photo {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.main-room-photo img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.sub-room-photo img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.main-room-photo:hover img,
+.sub-room-photo:hover img {
+    transform: scale(1.04);
+}
+
+.room-badge-top {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: linear-gradient(135deg, var(--blue), var(--green));
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 6px 14px;
+    border-radius: 50px;
+}
+
+.featured-room-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px;
+}
+
+.room-category {
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+}
+
+.featured-room-info h3 {
+    font-size: 1.8rem;
+    color: var(--navy);
+    margin-bottom: 14px;
+}
+
+.featured-room-info p {
+    color: var(--text-muted);
+    margin-bottom: 18px;
+}
+
+.room-features {
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.room-features li {
+    position: relative;
+    padding-left: 26px;
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 0.95rem;
+}
+
+.room-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.room-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.room-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.room-img-box {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+}
+
+.room-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s ease;
+}
+
+.room-card:hover .room-img-box img {
+    transform: scale(1.06);
+}
+
+.room-tag {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    background: rgba(15, 41, 74, 0.85);
+    backdrop-filter: blur(6px);
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 50px;
+}
+
+.room-content {
+    padding: 26px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.room-content h4 {
+    font-size: 1.28rem;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.room-content p {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.btn-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 10px 20px;
+    border-radius: 50px;
+    background: var(--sky-light);
+    color: var(--blue);
+    border: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-card:hover {
+    background: var(--blue);
+    color: var(--white);
+}
+
+/* ========================
+   SPORT ZALI
+   ======================== */
+.sports-section {
+    padding: 95px 0;
+    background: var(--white);
+}
+
+.sports-wrapper {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 44px;
+    align-items: center;
+}
+
+.sports-media {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sports-main-img {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    cursor: zoom-in;
+}
+
+.sports-main-img img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.sports-main-img:hover img {
+    transform: scale(1.04);
+}
+
+.sports-img-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    background: var(--green);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 7px 16px;
+    border-radius: 50px;
+}
+
+.sports-sub-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--bg-soft);
+    padding: 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+    cursor: zoom-in;
+    transition: var(--transition);
+}
+
+.sports-sub-card:hover {
+    border-color: var(--sky);
+    box-shadow: var(--shadow-sm);
+}
+
+.sports-sub-card img {
+    width: 96px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+.sports-sub-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.sports-sub-text strong {
+    color: var(--navy);
+    font-size: 1rem;
+}
+
+.sports-sub-text span {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+.sports-content .section-title {
+    text-align: left;
+}
+
+.sports-lead {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.sports-content > p {
+    color: var(--text-muted);
+    margin-bottom: 26px;
+}
+
+.sports-features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.sport-feat {
+    display: flex;
+    gap: 12px;
+    background: var(--bg-soft);
+    padding: 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+}
+
+.sport-feat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--sky), var(--green));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sport-feat h4 {
+    font-size: 0.98rem;
+    color: var(--navy);
+    margin-bottom: 4px;
+}
+
+.sport-feat p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+/* ========================
+   MAKTAB KORIDORLARI (DISTINCT DARK-NAVY ARCHITECTURAL THEME)
+   ======================== */
+.corridors-section {
+    padding: 95px 0;
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+    color: var(--white);
+    position: relative;
+}
+
+.corridors-showcase {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+.corridor-panel {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.corridor-panel:hover {
+    transform: translateY(-6px);
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.corridor-img-wrap {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.corridor-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.corridor-panel:hover .corridor-img-wrap img {
+    transform: scale(1.05);
+}
+
+.corridor-overlay-tag {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    background: rgba(16, 185, 129, 0.92);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 6px 14px;
+    border-radius: 50px;
+}
+
+.corridor-details {
+    padding: 30px;
+}
+
+.corridor-details h3 {
+    font-size: 1.42rem;
+    margin-bottom: 12px;
+    color: var(--white);
+}
+
+.corridor-details p {
+    color: #cbd5e1;
+    font-size: 0.97rem;
+    margin-bottom: 20px;
+}
+
+.corridor-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.corridor-tags span {
+    background: rgba(14, 165, 233, 0.2);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #bae6fd;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 50px;
+}
+
+/* ========================
+   MAKTAB HOVLISI
+   ======================== */
+.courtyard-section {
+    padding: 95px 0;
+    background: var(--bg-soft);
+}
+
+.courtyard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.yard-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.yard-card.large {
+    grid-column: span 2;
+}
+
+.yard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.yard-img {
+    height: 270px;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.yard-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.yard-card:hover .yard-img img {
+    transform: scale(1.05);
+}
+
+.yard-caption {
+    padding: 22px 24px;
+    flex: 1;
+}
+
+.yard-caption h4 {
+    font-size: 1.18rem;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.yard-caption p {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+}
+
+/* ========================
+   GALEREYA
+   ======================== */
+.gallery-section {
+    padding: 95px 0;
+    background: var(--white);
+}
+
+.gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    padding: 10px 22px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border-light);
+    background: var(--bg-soft);
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-btn:hover {
+    border-color: var(--sky);
+    color: var(--blue);
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: var(--white);
+    border-color: transparent;
+    box-shadow: 0 6px 16px rgba(15, 41, 74, 0.22);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    height: 240px;
+    cursor: zoom-in;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.gallery-item.hide {
+    display: none;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(9, 26, 50, 0.9) 0%, rgba(9, 26, 50, 0.15) 60%, transparent 100%);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: var(--white);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-overlay span {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #6ee7b7;
+    margin-bottom: 4px;
+}
+
+.gallery-overlay h4 {
+    font-size: 1.02rem;
+    line-height: 1.3;
+}
+
+/* ========================
+   ALOQA SECTION
+   ======================== */
+.contact-section {
+    padding: 80px 0 95px;
+    background: var(--bg-soft);
+}
+
+.contact-box {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 44px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 48px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-light);
+}
+
+.contact-info h2 {
+    font-size: 2rem;
+    color: var(--navy);
+    margin-bottom: 14px;
+}
+
+.contact-info > p {
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.c-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--sky-light);
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-item strong {
+    display: block;
+    color: var(--navy);
+    font-size: 0.98rem;
+}
+
+.contact-item span {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+}
+
+.contact-form {
+    background: var(--bg-soft);
+    padding: 32px;
+    border-radius: var(--radius-md);
+}
+
+.contact-form h3 {
+    color: var(--navy);
+    font-size: 1.35rem;
+    margin-bottom: 18px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: var(--white);
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--sky);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+.form-feedback {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--green-dark);
+}
+
+/* ========================
+   FOOTER
+   ======================== */
+.footer {
+    background: var(--navy-dark);
+    color: #cbd5e1;
+    padding-top: 68px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-logo {
+    margin-bottom: 16px;
+}
+
+.footer-brand p {
+    max-width: 400px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.footer-links h4 {
+    color: var(--white);
+    font-size: 1.08rem;
+    margin-bottom: 16px;
+}
+
+.footer-links ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links a {
+    font-size: 0.94rem;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--sky);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    padding: 22px 0;
+    text-align: center;
+    font-size: 0.88rem;
+    color: #94a3b8;
+}
+
+/* ========================
+   BACK TO TOP & LIGHTBOX
+   ======================== */
+.back-to-top {
+    position: fixed;
+    bottom: 26px;
+    right: 26px;
+    z-index: 900;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--blue), var(--green));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(15, 41, 74, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: var(--transition);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    transform: translateY(-4px);
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(9, 26, 50, 0.95);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-content {
+    max-width: 960px;
+    width: 100%;
+    text-align: center;
+}
+
+.lightbox-content img {
+    max-height: 74vh;
+    width: auto;
+    margin: 0 auto 18px;
+    border-radius: var(--radius-md);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-info {
+    color: var(--white);
+}
+
+.lightbox-info h3 {
+    font-size: 1.35rem;
+    margin-bottom: 6px;
+}
+
+.lightbox-info p {
+    color: #cbd5e1;
+    font-size: 0.96rem;
+    max-width: 700px;
+    margin: 0 auto 8px;
+}
+
+.lightbox-counter {
+    display: inline-block;
+    font-size: 0.82rem;
+    color: #7dd3fc;
+    font-weight: 600;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 26px;
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    color: var(--white);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.lightbox-close:hover {
+    background: var(--green);
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.14);
+    border: none;
+    color: var(--white);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.lightbox-nav:hover {
+    background: var(--sky);
+}
+
+.lightbox-prev { left: 24px; }
+.lightbox-next { right: 24px; }
+
+/* Scroll Reveal Animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================
+   RESPONSIVE MEDIA QUERIES
+   ======================== */
+@media (max-width: 1024px) {
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .featured-room,
+    .sports-wrapper,
+    .contact-box {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card,
+    .about-card.reverse {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card.reverse .about-img-wrap {
+        order: 0;
+    }
+
+    .courtyard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .yard-card.large {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 820px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--navy-dark);
+        padding: 90px 28px 30px;
+        transition: right 0.35s ease;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+        z-index: 1001;
+    }
+
+    .nav-menu.open {
+        right: 0;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .nav-link {
+        width: 100%;
+        display: block;
+        color: var(--white) !important;
+        padding: 12px 16px;
+        font-size: 1.05rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+        background: rgba(14, 165, 233, 0.25) !important;
+    }
+
+    .corridors-showcase,
+    .rooms-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero {
+        padding: 105px 0 70px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-highlights {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        width: 100%;
+    }
+
+    .highlight-divider {
+        width: 100%;
+        height: 1px;
+    }
+
+    .carousel-wrapper {
+        aspect-ratio: 4 / 3;
+    }
+
+    .slide-caption {
+        padding: 36px 20px 42px;
+    }
+
+    .slide-caption p {
+        display: none;
+    }
+
+    .carousel-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .prev-btn { left: 10px; }
+    .next-btn { right: 10px; }
+
+    .carousel-hint {
+        display: none;
+    }
+
+    .about-body {
+        padding: 24px;
+    }
+
+    .sports-features-grid,
+    .courtyard-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .yard-card.large {
+        grid-column: span 1;
+    }
+
+    .contact-box {
+        padding: 24px;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+
+    .lightbox-nav {
+        width: 40px;
+        height: 40px;
+    }
+
+    .lightbox-prev { left: 10px; }
+    .lightbox-next { right: 10px; }
+}
+
+</style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#bosh-sahifa" class="logo">
+                <span class="logo-badge">5</span>
+                <div class="logo-text">
+                    <span class="logo-title">5-MAKTAB</span>
+                    <span class="logo-sub">Ta'lim va tarbiya maskani</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="Asosiy navigatsiya">
+                <ul class="nav-list">
+                    <li><a href="#bosh-sahifa" class="nav-link active">Bosh sahifa</a></li>
+                    <li><a href="#maktab-haqida" class="nav-link">Maktab haqida</a></li>
+                    <li><a href="#sinfxonalar" class="nav-link">Sinfxonalar</a></li>
+                    <li><a href="#maktab-hovlisi" class="nav-link">Maktab hovlisi</a></li>
+                    <li><a href="#sport-zali" class="nav-link">Sport zali</a></li>
+                    <li><a href="#galereya" class="nav-link">Galereya</a></li>
+                    <li><a href="#aloqa" class="nav-link">Aloqa</a></li>
+                </ul>
+            </nav>
+
+            <button class="hamburger" id="hamburger" aria-label="Menyuni ochish" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="bosh-sahifa">
+        <div class="hero-bg" style="background-image: url('images/exterior/main-building.jpg');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-decor-circles">
+            <span class="circle c1"></span>
+            <span class="circle c2"></span>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span>5-Sonli Umumiy O‘rta Ta'lim Maktabi</span>
+            </div>
+            <h1 class="hero-title">Bizning maktabimiz — kelajak sari birinchi qadam!</h1>
+            <p class="hero-subtitle">Bilim, tarbiya va imkoniyatlar maskani. Bizning maktabimiz bilan yaqindan tanishing!</p>
+            <div class="hero-buttons">
+                <a href="#maktab-haqida" class="btn btn-primary">
+                    <span>Maktab bilan tanishish</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#galereya" class="btn btn-outline">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                    <span>Rasmlarni ko‘rish</span>
+                </a>
+            </div>
+            <div class="hero-highlights">
+                <div class="highlight-item">
+                    <strong>2 Qavatli</strong>
+                    <span>Zamonaviy o‘quv binosi</span>
+                </div>
+                <div class="highlight-divider"></div>
+                <div class="highlight-item">
+                    <strong>2 ta IT Xona</strong>
+                    <span>Kompyuter va axborot texnologiyalari</span>
+                </div>
+                <div class="highlight-divider"></div>
+                <div class="highlight-item">
+                    <strong>Yopiq Sport Zali</strong>
+                    <span>Voleybol, basketbol va gimnastika</span>
+                </div>
+            </div>
+        </div>
+        <a href="#maktab-haqida" class="scroll-down" aria-label="Pastga tushish">
+            <span class="mouse"></span>
+        </a>
+    </section>
+
+    <!-- CAROUSEL — ASOSIY SLAYDER -->
+    <section class="carousel-section" id="slayder">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Virtual Sayohat</span>
+                <h2 class="section-title">5-Maktab hayotidan yorqin lavhalar</h2>
+                <p class="section-desc">Maktabimizning asosiy binosi, shinam sinfxonalari, sport zali va obodonlashtirilgan hovlisini slayder orqali tomosha qiling.</p>
+            </div>
+
+            <div class="carousel-wrapper reveal" id="mainCarousel">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide active" data-img="images/exterior/main-building.jpg" data-title="5-Maktab asosiy o‘quv binosi" data-desc="Ikki qavatli asosiy bino, plitkali markaziy yo‘lak va atirgullar bilan bezatilgan gulzorlar.">
+                        <img src="images/exterior/main-building.jpg" alt="5-Maktab asosiy binosi">
+                        <div class="slide-caption">
+                            <span class="slide-badge">Tashqi ko‘rinish</span>
+                            <h3>5-Maktab asosiy o‘quv binosi</h3>
+                            <p>Ikki qavatli asosiy bino, plitkali markaziy yo‘lak va atirgullar bilan bezatilgan gulzorlar.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide" data-img="images/exterior/main-gate-festive.jpg" data-title="Maktabimizning asosiy kirish darvozasi" data-desc="O‘zbekiston bayrog‘i lentalari va bayramona bezaklar bilan bezatilgan asosiy kirish darvozasi.">
+                        <img src="images/exterior/main-gate-festive.jpg" alt="Maktab asosiy kirish darvozasi">
+                        <div class="slide-caption">
+                            <span class="slide-badge">Kirish qismi</span>
+                            <h3>Maktabimizning asosiy kirish darvozasi</h3>
+                            <p>O‘zbekiston bayrog‘i lentalari va bayramona bezaklar bilan bezatilgan asosiy kirish darvozasi.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide" data-img="images/classrooms/modern-it-lab.jpg" data-title="Zamonaviy kompyuter va dasturlash xonasi" data-desc="Yassi ekranli zamonaviy kompyuterlar, dasturlash mavzusidagi devoriy panno va guldonlar bilan jihozlangan IT xonasi.">
+                        <img src="images/classrooms/modern-it-lab.jpg" alt="Zamonaviy kompyuter xonasi">
+                        <div class="slide-caption">
+                            <span class="slide-badge">Sinfxonalar</span>
+                            <h3>Zamonaviy kompyuter va dasturlash xonasi</h3>
+                            <p>Yassi ekranli zamonaviy kompyuterlar, dasturlash mavzusidagi devoriy panno va guldonlar bilan jihozlangan IT xonasi.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide" data-img="images/sports/gym-hall.jpg" data-title="Keng va yorug‘ sport zali" data-desc="Voleybol to‘ri, basketbol halqasi, Olimpiya halqalari ramzi va maxsus bo‘yalgan yog‘och polli yopiq sport zali.">
+                        <img src="images/sports/gym-hall.jpg" alt="Maktab sport zali">
+                        <div class="slide-caption">
+                            <span class="slide-badge">Sport zali</span>
+                            <h3>Keng va yorug‘ sport zali</h3>
+                            <p>Voleybol to‘ri, basketbol halqasi, Olimpiya halqalari ramzi va maxsus bo‘yalgan yog‘och polli yopiq sport zali.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 5 -->
+                    <div class="carousel-slide" data-img="images/corridors/main-foyer.jpg" data-title="Maktab foyesi va asosiy yo‘lak" data-desc="O‘zbekiston Respublikasi Davlat Gerbi, ma'naviyat burchagi, naqshinkor gilamlar va xona gullari bilan bezatilgan foye.">
+                        <img src="images/corridors/main-foyer.jpg" alt="Maktab foyesi">
+                        <div class="slide-caption">
+                            <span class="slide-badge">Koridorlar</span>
+                            <h3>Maktab foyesi va asosiy yo‘lak</h3>
+                            <p>O‘zbekiston Respublikasi Davlat Gerbi, ma'naviyat burchagi, naqshinkor gilamlar va xona gullari bilan bezatilgan foye.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 6 -->
+                    <div class="carousel-slide" data-img="images/classrooms/english-classroom.jpg" data-title="Yorug‘ va ozoda o‘quv sinfxonasi" data-desc="Oq jildli partalar, O‘zbekiston bayroqchalari, sinf doskasi va o‘quv ko‘rgazmalari bilan jihozlangan xona.">
+                        <img src="images/classrooms/english-classroom.jpg" alt="O‘quv sinfxonasi">
+                        <div class="slide-caption">
+                            <span class="slide-badge">Sinfxonalar</span>
+                            <h3>Yorug‘ va ozoda o‘quv sinfxonasi</h3>
+                            <p>Oq jildli partalar, O‘zbekiston bayroqchalari, sinf doskasi va o‘quv ko‘rgazmalari bilan jihozlangan xona.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-btn prev-btn" id="carouselPrev" aria-label="Oldingi slayd">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button class="carousel-btn next-btn" id="carouselNext" aria-label="Keyingi slayd">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+
+                <div class="carousel-dots" id="carouselDots"></div>
+                <div class="carousel-hint">Rasmni kattalashtirish uchun ustiga bosing</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAKTAB HAQIDA -->
+    <section class="about-section" id="maktab-haqida">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Maktab Haqida</span>
+                <h2 class="section-title">Ta'lim maskanimizning tashqi ko‘rinishi va infratuzilmasi</h2>
+                <p class="section-desc">5-maktab o‘quvchilarning sifatli bilim olishi uchun qulay, ozoda va obodonlashtirilgan muhitga ega.</p>
+            </div>
+
+            <div class="about-grid">
+                <!-- Card 1 -->
+                <article class="about-card reveal">
+                    <div class="about-img-wrap lightbox-trigger" data-img="images/exterior/main-building.jpg" data-title="5-Maktab asosiy binosi" data-desc="Maktab binosining zamonaviy va ozoda tashqi ko‘rinishi, kirish ayvoni va gullar bilan bezatilgan yo‘lak.">
+                        <img src="images/exterior/main-building.jpg" alt="5-Maktab asosiy binosi" loading="lazy">
+                        <span class="zoom-icon" aria-hidden="true">+</span>
+                    </div>
+                    <div class="about-body">
+                        <span class="about-label">Asosiy Bino</span>
+                        <h3>Maktab binosining zamonaviy va ozoda tashqi ko‘rinishi</h3>
+                        <p>Ikki qavatli asosiy o‘quv binosi fasadi sariq va oq ranglarda tartibli ta'mirlangan. Kirish peshtoqida “5-MAKTAB” yozuvi o‘rnatilgan bo‘lib, old qismida keng plitkali yo‘lak va pandus mavjud.</p>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="about-card reverse reveal">
+                    <div class="about-img-wrap lightbox-trigger" data-img="images/exterior/main-gate-festive.jpg" data-title="Maktabning asosiy kirish darvozasi" data-desc="Maktabimizning asosiy kirish darvozasi — o‘quvchilarni bilim olamiga chorlaydigan maskan.">
+                        <img src="images/exterior/main-gate-festive.jpg" alt="Maktabning asosiy kirish darvozasi" loading="lazy">
+                        <span class="zoom-icon" aria-hidden="true">+</span>
+                    </div>
+                    <div class="about-body">
+                        <span class="about-label">Kirish Darvozasi</span>
+                        <h3>O‘quvchilarni bilim olamiga chorlaydigan maskan</h3>
+                        <p>Maktabimizning oq panjarali asosiy kirish darvozasi milliy lentalar va bayramona bezaklar bilan bezatilgan. Darvoza ortida yashil daraxtlar va gullar bilan burkangan maktab hovlisi ko‘rinib turadi.</p>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="about-card reveal">
+                    <div class="about-img-wrap lightbox-trigger" data-img="images/exterior/shady-walkway.jpg" data-title="Soyali yo‘lak va qo‘shimcha o‘quv binosi" data-desc="Maktab hovlisida yashil daraxtlar va obodonlashtirilgan hudud mavjud.">
+                        <img src="images/exterior/shady-walkway.jpg" alt="Maktab hovlisidagi soyali yo‘lak" loading="lazy">
+                        <span class="zoom-icon" aria-hidden="true">+</span>
+                    </div>
+                    <div class="about-body">
+                        <span class="about-label">Obodonlashtirilgan Hudud</span>
+                        <h3>Yashil daraxtlar va ozoda ichki yo‘laklar</h3>
+                        <p>Maktab hovlisida tanasi oqlangan baland daraxtlar, toza asfalt yo‘laklar, chiqindi qutilari va oynavand kirish qismiga ega qo‘shimcha o‘quv binosi joylashgan.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SINFXONALAR -->
+    <section class="classrooms-section" id="sinfxonalar">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">O‘quv Xonalari</span>
+                <h2 class="section-title">Zamonaviy va shinam sinfxonalarimiz</h2>
+                <p class="section-desc">Har bir o‘quv xonasi dars jarayonlari uchun zarur jihozlar, ko‘rgazmali qurollar va qulay mebellar bilan ta'minlangan.</p>
+            </div>
+
+            <!-- Featured IT Classroom -->
+            <div class="featured-room reveal">
+                <div class="featured-room-gallery">
+                    <div class="main-room-photo lightbox-trigger" data-img="images/classrooms/modern-it-lab.jpg" data-title="Zamonaviy Kompyuter Xonasi (IT Lab)" data-desc="Zamonaviy monoblok va yassi ekranli kompyuterlar, dasturlash devoriy pannosi va oq dasturxonli o‘quv stollari.">
+                        <img src="images/classrooms/modern-it-lab.jpg" alt="Zamonaviy Kompyuter Xonasi" loading="lazy">
+                        <span class="room-badge-top">Maxsus IT Xona</span>
+                    </div>
+                    <div class="sub-room-photo lightbox-trigger" data-img="images/classrooms/it-lab-angle2.jpg" data-title="Kompyuter xonasining ikkinchi ko‘rinishi" data-desc="Yorug‘ deraza, konditsioner va devor bo‘ylab joylashtirilgan zamonaviy kompyuter stollari.">
+                        <img src="images/classrooms/it-lab-angle2.jpg" alt="Kompyuter xonasi ikkinchi burchak" loading="lazy">
+                    </div>
+                </div>
+                <div class="featured-room-info">
+                    <span class="room-category">Axborot Texnologiyalari</span>
+                    <h3>Zamonaviy Kompyuter Xonasi</h3>
+                    <p>Ushbu zamonaviy kompyuter xonasida o‘quvchilarning axborot texnologiyalari va dasturlash asoslarini o‘rganishlari uchun barcha sharoitlar yaratilgan. Xonada devor bo‘ylab joylashtirilgan zamonaviy monitorli kompyuterlar, markazda guruh bo‘lib ishlash uchun oq dasturxon yopilgan stollar, xona gullari va sovutish tizimi (konditsioner) mavjud.</p>
+                    <ul class="room-features">
+                        <li>Zamonaviy monitor va veb-kamerali kompyuterlar</li>
+                        <li>Dasturlash va brauzerlar bo‘yicha ko‘rgazmali devoriy bezaklar</li>
+                        <li>Guruh mashg‘ulotlari uchun markaziy o‘quv stollari</li>
+                    </ul>
+                    <button class="btn btn-primary open-modal-btn"
+                        data-title="Zamonaviy Kompyuter Xonasi"
+                        data-img="images/classrooms/modern-it-lab.jpg"
+                        data-desc="Xona devor bo‘ylab o‘rnatilgan yassi ekranli kompyuterlar, dasturlash mavzusidagi rang-barang devoriy panno, qidiruv tizimlari stendlari, markaziy o‘quv stollari va konditsioner bilan to‘liq jihozlangan.">
+                        Batafsil ko‘rish
+                    </button>
+                </div>
+            </div>
+
+            <!-- Classrooms Grid -->
+            <div class="rooms-grid">
+                <!-- Room 1: Informatics Room 2 -->
+                <div class="room-card reveal">
+                    <div class="room-img-box">
+                        <img src="images/classrooms/informatics-room.jpg" alt="Informatika va boshlang‘ich ta'lim xonasi" loading="lazy">
+                        <span class="room-tag">Informatika Xonasi</span>
+                    </div>
+                    <div class="room-content">
+                        <h4>2-Informatika va O‘quv Xonasi</h4>
+                        <p>Devor bo‘ylab joylashtirilgan kompyuter jamlanmalari, o‘quvchilar partalari, kitob javonlari va rang-barang o‘quv plakatlari bilan jihozlangan yorug‘ xona.</p>
+                        <button class="btn-card open-modal-btn"
+                            data-title="2-Informatika va O‘quv Xonasi"
+                            data-img="images/classrooms/informatics-room.jpg"
+                            data-desc="Ushbu xonada ham nazariy darslar uchun yog‘och partalar, ham amaliy mashg‘ulotlar uchun devor bo‘ylab joylashtirilgan kompyuterlar, o‘quv qo‘llanmalar javonlari va rangli ko‘rgazmali plakatlar mavjud.">
+                            <span>Batafsil ko‘rish</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Room 2: English & General Classroom -->
+                <div class="room-card reveal">
+                    <div class="room-img-box">
+                        <img src="images/classrooms/english-classroom.jpg" alt="Xorijiy tillar va umumiy o‘quv sinfxonasi" loading="lazy">
+                        <span class="room-tag">O‘quv Sinfxonasi</span>
+                    </div>
+                    <div class="room-content">
+                        <h4>Ingliz Tili va Umumiy Sinfxona</h4>
+                        <p>Yorug‘ va shinam sinfxona. Xonada o‘quvchilar uchun oq jildli partalar, sinf doskasi, katta ekranli televizor va o‘quv ko‘rgazmalari mavjud.</p>
+                        <button class="btn-card open-modal-btn"
+                            data-title="Ingliz Tili va Umumiy Sinfxona"
+                            data-img="images/classrooms/english-classroom.jpg"
+                            data-desc="Xonada yashil sinf doskasi, katta ekranli monitor, ingliz alifbosi va sinf oynasi stendlari, shuningdek har bir partada O‘zbekiston bayroqchalari va toza oq jildlar mavjud.">
+                            <span>Batafsil ko‘rish</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Room 3: Bright Classroom Interior -->
+                <div class="room-card reveal">
+                    <div class="room-img-box">
+                        <img src="images/classrooms/general-classroom.jpg" alt="Ko‘rgazmali qurollarga boy sinfxona" loading="lazy">
+                        <span class="room-tag">Sinfxonasi</span>
+                    </div>
+                    <div class="room-content">
+                        <h4>Ko‘rgazmali Jihozlangan Sinfxona</h4>
+                        <p>Keng derazali, xona gullari, kitob javoni hamda o‘zbek va ingliz tillaridagi ko‘rgazmali jadvallar bilan bezatilgan shinam o‘quv xonasi.</p>
+                        <button class="btn-card open-modal-btn"
+                            data-title="Ko‘rgazmali Jihozlangan Sinfxona"
+                            data-img="images/classrooms/general-classroom.jpg"
+                            data-desc="Tabiiy yorug‘lik tushib turuvchi keng deraza, isitish radiatorlari, kitob javoni, yashil xona o‘simliklari va fanlarga oid ko‘rgazmali plakatlar o‘quvchilarga qulay muhit yaratadi.">
+                            <span>Batafsil ko‘rish</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Room 4: Russian Language Classroom -->
+                <div class="room-card reveal">
+                    <div class="room-img-box">
+                        <img src="images/classrooms/russian-classroom.jpg" alt="Rus tili va adabiyoti sinfxonasi" loading="lazy">
+                        <span class="room-tag">Til va Adabiyot</span>
+                    </div>
+                    <div class="room-content">
+                        <h4>Rus Tili va Adabiyoti Xonasi</h4>
+                        <p>Adiblar portretlari, til qoidalariga oid devoriy stendlar, tartibli partalar va deraza tokchasidagi gullar bilan jihozlangan sinfxona.</p>
+                        <button class="btn-card open-modal-btn"
+                            data-title="Rus Tili va Adabiyoti Xonasi"
+                            data-img="images/classrooms/russian-classroom.jpg"
+                            data-desc="Xona devorlarida mashhur yozuvchilar portretlari va grammatik ko‘rgazmalar joylashtirilgan. Partalar oq qoplamalar bilan tartibli bezatilgan.">
+                            <span>Batafsil ko‘rish</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPORT ZALI -->
+    <section class="sports-section" id="sport-zali">
+        <div class="container">
+            <div class="sports-wrapper">
+                <div class="sports-media reveal">
+                    <div class="sports-main-img lightbox-trigger" data-img="images/sports/gym-hall.jpg" data-title="5-Maktab yopiq sport zali" data-desc="Voleybol to‘ri, basketbol halqasi, Olimpiya ramzlari va maxsus chiziqli yog‘och pol qoplamasi.">
+                        <img src="images/sports/gym-hall.jpg" alt="5-Maktab yopiq sport zali" loading="lazy">
+                        <div class="sports-img-badge">Yopiq Sport Zali</div>
+                    </div>
+                    <div class="sports-sub-card lightbox-trigger" data-img="images/sports/outdoor-pullup.jpg" data-title="Ochiq havodagi turnik moslamasi" data-desc="Maktab hovlisidagi yashil maydonda joylashgan jismoniy tarbiya turnigi.">
+                        <img src="images/sports/outdoor-pullup.jpg" alt="Maktab hovlisidagi turnik" loading="lazy">
+                        <div class="sports-sub-text">
+                            <strong>Ochiq Havo Mashg‘ulotlari</strong>
+                            <span>Hovlidagi jismoniy tarbiya turnigi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sports-content reveal">
+                    <span class="section-tag">Jismoniy Tarbiya</span>
+                    <h2 class="section-title">Sport — sog‘lom hayot garovi</h2>
+                    <p class="sports-lead">5-maktabda o‘quvchilarning jismonan chiniqishi va sport bilan muntazam shug‘ullanishi uchun keng va baland shiftli yopiq sport zali faoliyat yuritadi.</p>
+                    <p>Sport zalining pol qoplamasi maxsus yashil va sariq ranglarda bo‘yalgan yog‘och taxtadan iborat bo‘lib, o‘yin maydoni chiziqlari aniq belgilangan. Zalda voleybol o‘ynash uchun to‘r tortilgan, devorda basketbol shit va halqasi, Olimpiya halqalari hamda “Umid nihollari” ramzi o‘rnatilgan.</p>
+
+                    <div class="sports-features-grid">
+                        <div class="sport-feat">
+                            <div class="sport-feat-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                            </div>
+                            <div>
+                                <h4>Voleybol va Basketbol</h4>
+                                <p>To‘liq tortilgan voleybol to‘ri va basketbol halqasi.</p>
+                            </div>
+                        </div>
+                        <div class="sport-feat">
+                            <div class="sport-feat-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                            </div>
+                            <div>
+                                <h4>Maxsus Pol Qoplamasi</h4>
+                                <p>Silliq bo‘yalgan va maydon chiziqlari chizilgan yog‘och pol.</p>
+                            </div>
+                        </div>
+                        <div class="sport-feat">
+                            <div class="sport-feat-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <div>
+                                <h4>Xavfsiz Deraza To‘rlari</h4>
+                                <p>Baland yorug‘ derazalar himoya to‘rlari bilan o‘ralgan.</p>
+                            </div>
+                        </div>
+                        <div class="sport-feat">
+                            <div class="sport-feat-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                            </div>
+                            <div>
+                                <h4>Gimnastika Jihozlari</h4>
+                                <p>Sport matlari, gimnastika o‘rindiqlari va tashqi turnik.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAKTAB KORIDORLARI (DISTINCT ARCHITECTURAL GALLERY STYLE) -->
+    <section class="corridors-section" id="koridorlar">
+        <div class="container">
+            <div class="section-header light reveal">
+                <span class="section-tag tag-light">Ichki Muhit</span>
+                <h2 class="section-title">Ozoda va ma'naviyatga boy maktab koridorlari</h2>
+                <p class="section-desc">Maktab foyesi va yo‘laklari milliy ruhdagi ko‘rgazmalar, o‘quv stendlari va yashil xona o‘simliklari bilan bezatilgan.</p>
+            </div>
+
+            <div class="corridors-showcase">
+                <!-- Corridor 1 -->
+                <div class="corridor-panel reveal">
+                    <div class="corridor-img-wrap lightbox-trigger" data-img="images/corridors/main-foyer.jpg" data-title="Maktab asosiy foyesi" data-desc="O‘zbekiston Respublikasi Davlat Gerbi, ma'naviyat burchagi, naqshinkor gilamlar va xona gullari.">
+                        <img src="images/corridors/main-foyer.jpg" alt="Maktab asosiy foyesi" loading="lazy">
+                        <div class="corridor-overlay-tag">1-Qavat Asosiy Foyesi</div>
+                    </div>
+                    <div class="corridor-details">
+                        <h3>Asosiy Foye va Ma'naviyat Burchagi</h3>
+                        <p>Kirish foyesida O‘zbekiston Respublikasining Davlat Gerbi, “Yangi O‘zbekiston — maktab ostonasidan boshlanadi!” shiori yozilgan stend, dars jadvali va xavfsizlik qoidalari burchagi joylashgan. Marmar tusli kafel polga milliy naqshli uzun gilamlar to‘shalgan.</p>
+                        <div class="corridor-tags">
+                            <span>Davlat ramzlari</span>
+                            <span>Naqshinkor gilamlar</span>
+                            <span>Ma'lumot stendlari</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Corridor 2 -->
+                <div class="corridor-panel reveal">
+                    <div class="corridor-img-wrap lightbox-trigger" data-img="images/corridors/long-hallway.jpg" data-title="O‘quv binosi ichki yo‘lagi" data-desc="PISA xalqaro baholash dasturi stendlari, oq qo‘sh tabaqali eshiklar, qizil naqshli yo‘lak gilami va tuvakdagi gullar.">
+                        <img src="images/corridors/long-hallway.jpg" alt="Maktab ichki koridori" loading="lazy">
+                        <div class="corridor-overlay-tag">O‘quv Xonalari Yo‘lagi</div>
+                    </div>
+                    <div class="corridor-details">
+                        <h3>Ko‘rgazmali va Yashil Yo‘laklar</h3>
+                        <p>Keng va yorug‘ ichki yo‘lak bo‘ylab oq rangli qo‘sh tabaqali sinfxona eshiklari, isitish radiatorlari va tuvaklarda parvarishlanayotgan yashil xona o‘simliklari joylashgan. Devorlarda xalqaro baholash dasturlariga tayyorgarlik bo‘yicha ma'rifiy stendlar ilingan.</p>
+                        <div class="corridor-tags">
+                            <span>Oq qo‘sh eshiklar</span>
+                            <span>Xona o‘simliklari</span>
+                            <span>O‘quv ko‘rgazmalari</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAKTAB HOVLISI -->
+    <section class="courtyard-section" id="maktab-hovlisi">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Tashqi Hudud</span>
+                <h2 class="section-title">Obodonlashtirilgan va yashil maktab hovlisi</h2>
+                <p class="section-desc">Daraxtlar, gulzorlar, bayramona bezatilgan kirish qismi va saf maydonchasi bilan tanishing.</p>
+            </div>
+
+            <div class="courtyard-grid">
+                <!-- Item 1 -->
+                <div class="yard-card large reveal">
+                    <div class="yard-img lightbox-trigger" data-img="images/exterior/courtyard-garden.jpg" data-title="Gullarga burkangan maktab hovlisi" data-desc="Yashil daraxtlar va obodonlashtirilgan hudud maktab hovlisiga o‘zgacha ko‘rinish bag‘ishlaydi.">
+                        <img src="images/exterior/courtyard-garden.jpg" alt="Maktab hovlisidagi gulzorlar" loading="lazy">
+                    </div>
+                    <div class="yard-caption">
+                        <h4>Yashil Gulzorlar va Daraxtlar</h4>
+                        <p>Yashil daraxtlar va obodonlashtirilgan hudud maktab hovlisiga o‘zgacha ko‘rinish bag‘ishlaydi. Atirgul butalari va manzarali o‘simliklar parvarish qilinadi.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="yard-card reveal">
+                    <div class="yard-img lightbox-trigger" data-img="images/exterior/festive-ribbons.jpg" data-title="Bayramona bezatilgan maktab kirish qismi" data-desc="Bayramona bezatilgan maktab kirish qismi va plitkali markaziy yo‘lak.">
+                        <img src="images/exterior/festive-ribbons.jpg" alt="Bayramona bezatilgan maktab kirish qismi" loading="lazy">
+                    </div>
+                    <div class="yard-caption">
+                        <h4>Bayramona Bezatilgan Kirish Qismi</h4>
+                        <p>Maktab bayroqlari rangidagi lentalar bilan bezatilgan markaziy kirish yo‘lagi o‘quvchilarga ko‘tarinki kayfiyat ulashadi.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="yard-card reveal">
+                    <div class="yard-img lightbox-trigger" data-img="images/exterior/gate-blue-sky.jpg" data-title="Maktab darvozasi va tashqi ko‘rinishi" data-desc="Milliy mato bezaklari va obodonlashtirish banneri o‘rnatilgan tashqi panjara.">
+                        <img src="images/exterior/gate-blue-sky.jpg" alt="Maktab darvozasi" loading="lazy">
+                    </div>
+                    <div class="yard-caption">
+                        <h4>Tashqi Panjara va Darvoza</h4>
+                        <p>Toza va tartibli oq panjara, milliy naqshli bezaklar hamda ko‘cha bo‘ylab ekilgan soyali daraxtlar.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="yard-card reveal">
+                    <div class="yard-img lightbox-trigger" data-img="images/exterior/side-stairs.jpg" data-title="O‘quv binosining yon qismi va zinapoyasi" data-desc="Ikki qavatli binoning yon fasadi, yashil daraxtlar va ikkinchi qavatga chiquvchi tashqi zinapoya.">
+                        <img src="images/exterior/side-stairs.jpg" alt="Maktab binosining yon ko‘rinishi" loading="lazy">
+                    </div>
+                    <div class="yard-caption">
+                        <h4>Binoning Yon Qismi va Zinapoya</h4>
+                        <p>Ikkinchi qavatga olib chiquvchi mustahkam tashqi zinapoya, keng derazalar va bino atrofidagi yashil bog‘.</p>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="yard-card reveal">
+                    <div class="yard-img lightbox-trigger" data-img="images/exterior/drill-yard.jpg" data-title="Saf va mashg‘ulot maydonchasi" data-desc="Sariq chiziqlar bilan belgilangan asfalt maydoncha, o‘quv stendlari va daraxtlar.">
+                        <img src="images/exterior/drill-yard.jpg" alt="Maktab saf maydonchasi" loading="lazy">
+                    </div>
+                    <div class="yard-caption">
+                        <h4>Saf va Mashg‘ulot Maydonchasi</h4>
+                        <p>Chaqiruvga qadar boshlang‘ich tayyorgarlik va saf mashg‘ulotlari uchun sariq chiziqlar bilan belgilangan maxsus asfalt maydoncha.</p>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="yard-card reveal">
+                    <div class="yard-img lightbox-trigger" data-img="images/exterior/side-garden.jpg" data-title="Maktab bog‘i va mevali daraxtlar" data-desc="O‘quv binosi yonidagi parvarishlangan mevali va manzarali daraxtlar bog‘i.">
+                        <img src="images/exterior/side-garden.jpg" alt="Maktab bog‘i" loading="lazy">
+                    </div>
+                    <div class="yard-caption">
+                        <h4>Maktab Bog‘i</h4>
+                        <p>Bino yonida joylashgan yashil bog‘da tanalari oqlangan ko‘plab mevali va manzarali daraxtlar o‘sadi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALEREYA -->
+    <section class="gallery-section" id="galereya">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Foto Galereya</span>
+                <h2 class="section-title">5-Maktabning barcha saralangan rasmlari</h2>
+                <p class="section-desc">Bo‘limlar bo‘yicha saralang va istalgan rasmni bosib katta formatda tomosha qiling.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="gallery-filters reveal" role="tablist" aria-label="Galereya filtrlari">
+                <button class="filter-btn active" data-filter="all">Barchasi</button>
+                <button class="filter-btn" data-filter="exterior">Tashqi ko‘rinish</button>
+                <button class="filter-btn" data-filter="classrooms">Sinfxonalar</button>
+                <button class="filter-btn" data-filter="sports">Sport zali</button>
+                <button class="filter-btn" data-filter="corridors">Koridorlar</button>
+                <button class="filter-btn" data-filter="courtyard">Hovli</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Exterior -->
+                <div class="gallery-item" data-category="exterior" data-img="images/exterior/main-building.jpg" data-title="5-Maktab asosiy binosi" data-desc="Ikki qavatli asosiy o‘quv binosi va markaziy kirish qismi.">
+                    <img src="images/exterior/main-building.jpg" alt="5-Maktab asosiy binosi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Tashqi ko‘rinish</span>
+                        <h4>5-Maktab asosiy binosi</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="exterior" data-img="images/exterior/main-gate-festive.jpg" data-title="Asosiy kirish darvozasi" data-desc="Bayramona bezatilgan asosiy kirish darvozasi.">
+                    <img src="images/exterior/main-gate-festive.jpg" alt="Asosiy kirish darvozasi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Tashqi ko‘rinish</span>
+                        <h4>Asosiy kirish darvozasi</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="exterior" data-img="images/exterior/gate-blue-sky.jpg" data-title="Maktab tashqi ko‘rinishi va panjarasi" data-desc="Musaffo osmon ostidagi maktab darvozasi va o‘quv binosi.">
+                    <img src="images/exterior/gate-blue-sky.jpg" alt="Maktab tashqi ko‘rinishi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Tashqi ko‘rinish</span>
+                        <h4>Maktab tashqi ko‘rinishi</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="exterior" data-img="images/exterior/side-stairs.jpg" data-title="O‘quv binosining yon fasadi" data-desc="Ikki qavatli o‘quv binosi va tashqi zinapoya.">
+                    <img src="images/exterior/side-stairs.jpg" alt="O‘quv binosining yon fasadi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Tashqi ko‘rinish</span>
+                        <h4>Binoning yon fasadi</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="exterior" data-img="images/exterior/side-gate.jpg" data-title="Maktabning ikkinchi kirish darvozasi" data-desc="Maktab hududiga kiruvchi qo‘shimcha darvoza.">
+                    <img src="images/exterior/side-gate.jpg" alt="Ikkinchi kirish darvozasi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Tashqi ko‘rinish</span>
+                        <h4>Qo‘shimcha kirish darvozasi</h4>
+                    </div>
+                </div>
+
+                <!-- Classrooms -->
+                <div class="gallery-item" data-category="classrooms" data-img="images/classrooms/modern-it-lab.jpg" data-title="Zamonaviy kompyuter xonasi" data-desc="Yassi ekranli kompyuterlar va dasturlash pannosi bilan jihozlangan IT xonasi.">
+                    <img src="images/classrooms/modern-it-lab.jpg" alt="Zamonaviy kompyuter xonasi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Sinfxonalar</span>
+                        <h4>Zamonaviy kompyuter xonasi</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="classrooms" data-img="images/classrooms/it-lab-angle2.jpg" data-title="IT xonasi (ikkinchi ko‘rinish)" data-desc="Kompyuter xonasidagi ish o‘rinlari va markaziy stol.">
+                    <img src="images/classrooms/it-lab-angle2.jpg" alt="IT xonasi ikkinchi ko‘rinish" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Sinfxonalar</span>
+                        <h4>IT xonasi ish o‘rinlari</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="classrooms" data-img="images/classrooms/informatics-room.jpg" data-title="2-Informatika sinfxonasi" data-desc="Kompyuterlar va o‘quv partalari bilan jihozlangan sinfxona.">
+                    <img src="images/classrooms/informatics-room.jpg" alt="2-Informatika sinfxonasi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Sinfxonalar</span>
+                        <h4>2-Informatika sinfxonasi</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="classrooms" data-img="images/classrooms/english-classroom.jpg" data-title="Ingliz tili va umumiy sinfxona" data-desc="Doska, katta ekran va oq jildli partalar bilan jihozlangan sinf.">
+                    <img src="images/classrooms/english-classroom.jpg" alt="Ingliz tili sinfxonasi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Sinfxonalar</span>
+                        <h4>Ingliz tili sinfxonasi</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="classrooms" data-img="images/classrooms/general-classroom.jpg" data-title="Ko‘rgazmali jihozlangan sinfxona" data-desc="Kitob javoni, gullar va o‘quv plakatlari bilan bezatilgan xona.">
+                    <img src="images/classrooms/general-classroom.jpg" alt="Ko‘rgazmali sinfxona" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Sinfxonalar</span>
+                        <h4>Ko‘rgazmali sinfxona</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="classrooms" data-img="images/classrooms/russian-classroom.jpg" data-title="Rus tili va adabiyoti sinfxonasi" data-desc="Adiblar portretlari va tartibli partalarga ega o‘quv xonasi.">
+                    <img src="images/classrooms/russian-classroom.jpg" alt="Rus tili sinfxonasi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Sinfxonalar</span>
+                        <h4>Rus tili sinfxonasi</h4>
+                    </div>
+                </div>
+
+                <!-- Sports -->
+                <div class="gallery-item" data-category="sports" data-img="images/sports/gym-hall.jpg" data-title="Maktab yopiq sport zali" data-desc="Voleybol to‘ri, basketbol halqasi va Olimpiya ramzli sport zali.">
+                    <img src="images/sports/gym-hall.jpg" alt="Maktab sport zali" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Sport zali</span>
+                        <h4>Yopiq sport zali</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="sports" data-img="images/sports/outdoor-pullup.jpg" data-title="Tashqi sport turnigi" data-desc="Maktab hovlisidagi jismoniy tarbiya turnigi.">
+                    <img src="images/sports/outdoor-pullup.jpg" alt="Tashqi sport turnigi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Sport zali</span>
+                        <h4>Hovlidagi sport turnigi</h4>
+                    </div>
+                </div>
+
+                <!-- Corridors -->
+                <div class="gallery-item" data-category="corridors" data-img="images/corridors/main-foyer.jpg" data-title="Maktab asosiy foyesi" data-desc="Davlat Gerbi, ma'naviyat burchagi va naqshinkor gilamli foye.">
+                    <img src="images/corridors/main-foyer.jpg" alt="Maktab asosiy foyesi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Koridorlar</span>
+                        <h4>Asosiy kirish foyesi</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="corridors" data-img="images/corridors/long-hallway.jpg" data-title="O‘quv korpusi yo‘lagi" data-desc="O‘quv stendlari, xona gullari va uzun gilamli toza koridor.">
+                    <img src="images/corridors/long-hallway.jpg" alt="O‘quv korpusi yo‘lagi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Koridorlar</span>
+                        <h4>O‘quv korpusi koridori</h4>
+                    </div>
+                </div>
+
+                <!-- Courtyard -->
+                <div class="gallery-item" data-category="courtyard" data-img="images/exterior/courtyard-garden.jpg" data-title="Maktab hovlisidagi gulzor" data-desc="Atirgullar va manzarali butalar ekilgan maktab hovlisi.">
+                    <img src="images/exterior/courtyard-garden.jpg" alt="Maktab hovlisi gulzori" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Hovli</span>
+                        <h4>Gullarga burkangan hovli</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="courtyard" data-img="images/exterior/festive-ribbons.jpg" data-title="Bayramona lentalar bilan bezatilgan hovli" data-desc="Markaziy plitkali yo‘lak ustidagi bayramona bezaklar.">
+                    <img src="images/exterior/festive-ribbons.jpg" alt="Bayramona lentalar" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Hovli</span>
+                        <h4>Bayramona kirish yo‘lagi</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="courtyard" data-img="images/exterior/shady-walkway.jpg" data-title="Soyali daraxtzor yo‘lak" data-desc="Baland daraxtlar soyasidagi toza asfalt yo‘lak.">
+                    <img src="images/exterior/shady-walkway.jpg" alt="Soyali yo‘lak" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Hovli</span>
+                        <h4>Soyali daraxtzor yo‘lak</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="courtyard" data-img="images/exterior/side-garden.jpg" data-title="Maktab bog‘i" data-desc="O‘quv binosi yonidagi mevali va manzarali daraxtlar bog‘i.">
+                    <img src="images/exterior/side-garden.jpg" alt="Maktab bog‘i" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Hovli</span>
+                        <h4>Yashil maktab bog‘i</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="courtyard" data-img="images/exterior/drill-yard.jpg" data-title="Saf tayyorgarligi maydonchasi" data-desc="Sariq chiziqlar bilan belgilangan ochiq mashg‘ulot maydonchasi.">
+                    <img src="images/exterior/drill-yard.jpg" alt="Saf tayyorgarligi maydonchasi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Hovli</span>
+                        <h4>Saf tayyorgarligi maydonchasi</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALOQA VA MA'LUMOT -->
+    <section class="contact-section" id="aloqa">
+        <div class="container">
+            <div class="contact-box reveal">
+                <div class="contact-info">
+                    <span class="section-tag">Bog‘lanish</span>
+                    <h2>5-Maktab bilan bog‘laning</h2>
+                    <p>Maktabimiz faoliyati, o‘quv jarayonlari va qabul masalalari bo‘yicha savollaringiz bo‘lsa, biz bilan bog‘lanishingiz mumkin.</p>
+
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <div class="c-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div>
+                                <strong>Manzil</strong>
+                                <span>5-Sonli Umumiy O‘rta Ta'lim Maktabi</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="c-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div>
+                                <strong>Ish vaqti</strong>
+                                <span>Dushanba – Shanba: 08:00 – 17:00</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="c-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div>
+                                <strong>Qabulxona</strong>
+                                <span>+998 (--) --- -- --</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <h3>Xabar qoldirish</h3>
+                    <div class="form-group">
+                        <label for="senderName">Ism va familiyangiz</label>
+                        <input type="text" id="senderName" required placeholder="Ismingizni kiriting">
+                    </div>
+                    <div class="form-group">
+                        <label for="senderPhone">Telefon raqamingiz</label>
+                        <input type="tel" id="senderPhone" required placeholder="+998 90 123 45 67">
+                    </div>
+                    <div class="form-group">
+                        <label for="senderMessage">Murojaat mazmuni</label>
+                        <textarea id="senderMessage" rows="3" required placeholder="Savol yoki taklifingizni yozing..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Xabarni yuborish</button>
+                    <p class="form-feedback" id="formFeedback" role="status"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#bosh-sahifa" class="logo footer-logo">
+                    <span class="logo-badge">5</span>
+                    <div class="logo-text">
+                        <span class="logo-title">5-MAKTAB</span>
+                        <span class="logo-sub">Bilim va tarbiya maskani</span>
+                    </div>
+                </a>
+                <p>5-sonli umumiy o‘rta ta'lim maktabi — o‘quvchilarga zamonaviy bilim, yuksak ma'naviyat va sog‘lom turmush tarzi ko‘nikmalarini beruvchi ta'lim maskani.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Sayt bo‘limlari</h4>
+                <ul>
+                    <li><a href="#bosh-sahifa">Bosh sahifa</a></li>
+                    <li><a href="#maktab-haqida">Maktab haqida</a></li>
+                    <li><a href="#sinfxonalar">Sinfxonalar</a></li>
+                    <li><a href="#maktab-hovlisi">Maktab hovlisi</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Qo‘shimcha</h4>
+                <ul>
+                    <li><a href="#sport-zali">Sport zali</a></li>
+                    <li><a href="#koridorlar">Maktab koridorlari</a></li>
+                    <li><a href="#galereya">Foto galereya</a></li>
+                    <li><a href="#aloqa">Aloqa</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 5-Maktab. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button class="back-to-top" id="backToTop" aria-label="Tepaga qaytish">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <!-- LIGHTBOX MODAL -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Rasmni kattalashtirib ko‘rish">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Yopish">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Oldingi rasm">&#10094;</button>
+        <div class="lightbox-content">
+            <img src="" alt="" id="lightboxImg">
+            <div class="lightbox-info">
+                <h3 id="lightboxTitle"></h3>
+                <p id="lightboxDesc"></p>
+                <span class="lightbox-counter" id="lightboxCounter"></span>
+            </div>
+        </div>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Keyingi rasm">&#10095;</button>
+    </div>
+
+    <script>
+/* =========================================================
+   5-MAKTAB — INTERAKTIV JAVASCRIPT FUNKSIYALARI
+   ========================================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+    /* 1. STICKY NAVBAR & ACTIVE LINK HIGHLIGHT */
+    const navbar = document.getElementById("navbar");
+    const backToTopBtn = document.getElementById("backToTop");
+    const navLinks = document.querySelectorAll(".nav-link");
+    const sections = document.querySelectorAll("section[id]");
+
+    function handleScroll() {
+        const scrollY = window.scrollY;
+
+        if (scrollY > 50) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+
+        if (scrollY > 450) {
+            backToTopBtn.classList.add("visible");
+        } else {
+            backToTopBtn.classList.remove("visible");
+        }
+
+        // Active link update on scroll
+        sections.forEach((sec) => {
+            const top = sec.offsetTop - 130;
+            const height = sec.offsetHeight;
+            const id = sec.getAttribute("id");
+
+            if (scrollY >= top && scrollY < top + height) {
+                navLinks.forEach((link) => {
+                    link.classList.remove("active");
+                    if (link.getAttribute("href") === `#${id}`) {
+                        link.classList.add("active");
+                    }
+                });
+            }
+        });
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    /* 2. MOBILE HAMBURGER MENU */
+    const hamburger = document.getElementById("hamburger");
+    const navMenu = document.getElementById("navMenu");
+
+    hamburger.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("open");
+        hamburger.classList.toggle("active");
+        hamburger.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+            navMenu.classList.remove("open");
+            hamburger.classList.remove("active");
+            hamburger.setAttribute("aria-expanded", "false");
+        });
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!navMenu.contains(e.target) && !hamburger.contains(e.target) && navMenu.classList.contains("open")) {
+            navMenu.classList.remove("open");
+            hamburger.classList.remove("active");
+            hamburger.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    /* 3. BACK TO TOP BUTTON */
+    backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* 4. MAIN CAROUSEL SLIDER */
+    const slides = Array.from(document.querySelectorAll(".carousel-slide"));
+    const dotsContainer = document.getElementById("carouselDots");
+    const prevBtn = document.getElementById("carouselPrev");
+    const nextBtn = document.getElementById("carouselNext");
+    const carouselWrapper = document.getElementById("mainCarousel");
+
+    let currentSlide = 0;
+    let autoplayInterval = null;
+
+    // Create dots dynamically
+    slides.forEach((_, index) => {
+        const dot = document.createElement("button");
+        dot.className = index === 0 ? "carousel-dot active" : "carousel-dot";
+        dot.setAttribute("aria-label", `${index + 1}-slaydga o‘tish`);
+        dot.addEventListener("click", () => {
+            goToSlide(index);
+            resetAutoplay();
+        });
+        dotsContainer.appendChild(dot);
+    });
+
+    const dots = Array.from(document.querySelectorAll(".carousel-dot"));
+
+    function goToSlide(index) {
+        slides[currentSlide].classList.remove("active");
+        dots[currentSlide].classList.remove("active");
+
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides[currentSlide].classList.add("active");
+        dots[currentSlide].classList.add("active");
+    }
+
+    function nextSlide() {
+        goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+        goToSlide(currentSlide - 1);
+    }
+
+    prevBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        prevSlide();
+        resetAutoplay();
+    });
+
+    nextBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        nextSlide();
+        resetAutoplay();
+    });
+
+    function startAutoplay() {
+        autoplayInterval = setInterval(nextSlide, 4800);
+    }
+
+    function resetAutoplay() {
+        clearInterval(autoplayInterval);
+        startAutoplay();
+    }
+
+    carouselWrapper.addEventListener("mouseenter", () => clearInterval(autoplayInterval));
+    carouselWrapper.addEventListener("mouseleave", startAutoplay);
+
+    // Touch swipe support for Carousel
+    let touchStartX = 0;
+    carouselWrapper.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    carouselWrapper.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 45) {
+            if (diff < 0) nextSlide();
+            else prevSlide();
+            resetAutoplay();
+        }
+    }, { passive: true });
+
+    startAutoplay();
+
+    /* 5. GALLERY FILTERING */
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
+
+    filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            filterBtns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            const filter = btn.getAttribute("data-filter");
+
+            galleryItems.forEach((item) => {
+                const category = item.getAttribute("data-category");
+                if (filter === "all" || category === filter) {
+                    item.classList.remove("hide");
+                } else {
+                    item.classList.add("hide");
+                }
+            });
+        });
+    });
+
+    /* 6. LIGHTBOX MODAL (Works for Gallery, Carousel, Cards & Detail Buttons) */
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxDesc = document.getElementById("lightboxDesc");
+    const lightboxCounter = document.getElementById("lightboxCounter");
+    const lightboxClose = document.getElementById("lightboxClose");
+    const lightboxPrev = document.getElementById("lightboxPrev");
+    const lightboxNext = document.getElementById("lightboxNext");
+
+    let activeLightboxList = [];
+    let activeLightboxIndex = 0;
+
+    function openLightbox(itemsList, index) {
+        activeLightboxList = itemsList;
+        activeLightboxIndex = index;
+        renderLightbox();
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+    }
+
+    function renderLightbox() {
+        const item = activeLightboxList[activeLightboxIndex];
+        if (!item) return;
+        lightboxImg.src = item.img;
+        lightboxImg.alt = item.title;
+        lightboxTitle.textContent = item.title;
+        lightboxDesc.textContent = item.desc;
+
+        if (activeLightboxList.length > 1) {
+            lightboxCounter.textContent = `${activeLightboxIndex + 1} / ${activeLightboxList.length}`;
+            lightboxPrev.style.display = "flex";
+            lightboxNext.style.display = "flex";
+        } else {
+            lightboxCounter.textContent = "";
+            lightboxPrev.style.display = "none";
+            lightboxNext.style.display = "none";
+        }
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove("open");
+        document.body.style.overflow = "";
+    }
+
+    // Bind Gallery Items
+    galleryItems.forEach((item) => {
+        item.addEventListener("click", () => {
+            const visibleItems = galleryItems.filter((el) => !el.classList.contains("hide"));
+            const listData = visibleItems.map((el) => ({
+                img: el.getAttribute("data-img"),
+                title: el.getAttribute("data-title"),
+                desc: el.getAttribute("data-desc")
+            }));
+            const clickedIndex = visibleItems.indexOf(item);
+            openLightbox(listData, clickedIndex);
+        });
+    });
+
+    // Bind Carousel Slides
+    slides.forEach((slide, idx) => {
+        slide.addEventListener("click", () => {
+            const listData = slides.map((s) => ({
+                img: s.getAttribute("data-img"),
+                title: s.getAttribute("data-title"),
+                desc: s.getAttribute("data-desc")
+            }));
+            openLightbox(listData, idx);
+        });
+    });
+
+    // Bind General Lightbox Triggers (About, Sports, Corridors, Courtyard, Featured Room)
+    const generalTriggers = Array.from(document.querySelectorAll(".lightbox-trigger"));
+    generalTriggers.forEach((trigger, idx) => {
+        trigger.addEventListener("click", () => {
+            const listData = generalTriggers.map((t) => ({
+                img: t.getAttribute("data-img"),
+                title: t.getAttribute("data-title"),
+                desc: t.getAttribute("data-desc")
+            }));
+            openLightbox(listData, idx);
+        });
+    });
+
+    // Bind Classroom "Batafsil ko'rish" Buttons
+    const detailButtons = Array.from(document.querySelectorAll(".open-modal-btn"));
+    detailButtons.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+            const listData = detailButtons.map((b) => ({
+                img: b.getAttribute("data-img"),
+                title: b.getAttribute("data-title"),
+                desc: b.getAttribute("data-desc")
+            }));
+            openLightbox(listData, idx);
+        });
+    });
+
+    lightboxPrev.addEventListener("click", () => {
+        activeLightboxIndex = (activeLightboxIndex - 1 + activeLightboxList.length) % activeLightboxList.length;
+        renderLightbox();
+    });
+
+    lightboxNext.addEventListener("click", () => {
+        activeLightboxIndex = (activeLightboxIndex + 1) % activeLightboxList.length;
+        renderLightbox();
+    });
+
+    lightboxClose.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") {
+            activeLightboxIndex = (activeLightboxIndex - 1 + activeLightboxList.length) % activeLightboxList.length;
+            renderLightbox();
+        }
+        if (e.key === "ArrowRight") {
+            activeLightboxIndex = (activeLightboxIndex + 1) % activeLightboxList.length;
+            renderLightbox();
+        }
+    });
+
+    /* 7. SCROLL REVEAL ANIMATIONS */
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    /* 8. CONTACT FORM INTERACTION */
+    const contactForm = document.getElementById("contactForm");
+    const formFeedback = document.getElementById("formFeedback");
+
+    if (contactForm) {
+        contactForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("senderName").value.trim();
+            formFeedback.textContent = `Rahmat, ${name}! Sizning xabaringiz muvaffaqiyatli qabul qilindi.`;
+            contactForm.reset();
+            setTimeout(() => {
+                formFeedback.textContent = "";
+            }, 6000);
+        });
+    }
+});
+
+</script>
+</body>
+</html>
